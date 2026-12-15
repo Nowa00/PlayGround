@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Zindan Ruhu</title>
+<style>
+:html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#09070d;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eae4ce;touch-action:none}
+body{background:radial-gradient(circle at 50% 45%,#21182b 0,#100d18 54%,#08070b 100%)}
+canvas{display:block;width:100%;height:100%;image-rendering:auto}
+#ui{position:fixed;inset:0;pointer-events:none}
+.topbar{position:absolute;left:22px;right:22px;top:18px;display:flex;align-items:flex-start;justify-content:space-between}
+.hud-left{width:min(290px,34vw)}
+.title{font-size:11px;letter-spacing:4px;color:#a69b83;margin:0 0 7px 4px;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:10px}
+.bar{height:12px;border:1px solid #45384d;background:#17131d;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px #000}
+.health{width:210px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b84a50,#e16c65);transition:width .15s}.bar i.xp{background:linear-gradient(90deg,#6a9aa5,#91bbc1)}
+.stat{font-size:12px;color:#c9bea3}.gold{color:#edc76b;font-weight:700}
+.room{position:absolute;top:18px;left:50%;transform:translateX(-50%);text-align:center;font-family:Georgia,serif}.room small{display:block;font-size:9px;letter-spacing:5px;color:#7f7468}.room b{display:block;font-size:20px;margin-top:3px;color:#d8cfb5}
+#minimap{position:absolute;right:22px;top:64px;width:150px;height:150px;opacity:.9}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,6,10,.72);backdrop-filter:blur(5px);pointer-events:auto;opacity:0;visibility:hidden;transition:.25s}.shown{opacity:1!important;visibility:visible!important}
+.panel{width:min(760px,92vw);text-align:center}.panel h1{font-family:Georgia,serif;font-size:clamp(38px,7vw,74px);font-weight:400;margin:0 0 6px;color:#eee7ce;text-shadow:0 4px 30px #000}.panel .sub{color:#aaa08a;font-size:12px;letter-spacing:5px;text-transform:uppercase;margin-bottom:34px}.cards{display:flex;justify-content:center;gap:14px}.card{width:200px;min-height:150px;border:1px solid #4b4050;background:linear-gradient(145deg,#211a29,#100d17);border-radius:6px;padding:18px 14px;cursor:pointer;pointer-events:auto;transition:.18s;color:#ddd5ba}.card:hover{transform:translateY(-6px);border-color:#ad9b75;background:linear-gradient(145deg,#302538,#17101d)}.card .icon{font-size:32px;height:45px}.card h3{font-family:Georgia,serif;margin:8px 0;font-size:18px}.card p{font-size:12px;color:#9f977f;line-height:1.5}.startbtn{border:1px solid #b2a17c;background:#292034;color:#eee5c9;border-radius:3px;padding:13px 34px;font-family:Georgia,serif;font-size:17px;cursor:pointer;pointer-events:auto}.startbtn:hover{background:#3a3047}
+#toast{position:absolute;left:50%;bottom:36px;transform:translate(-50%,12px);background:rgba(16,12,21,.92);border:1px solid #51445a;padding:9px 16px;border-radius:3px;font-size:12px;color:#d5cdaF;opacity:0;transition:.25s}#toast.on{opacity:1;transform:translate(-50%,0)}
+.controls{position:absolute;left:22px;bottom:18px;font-size:10px;letter-spacing:1px;color:#716b62}.controls b{color:#b6ac91}
+#touch{display:none}.stick{position:absolute;bottom:26px;width:120px;height:120px;border:1px solid rgba(220,205,170,.15);border-radius:50%;background:rgba(255,255,255,.025);pointer-events:auto}.stick i{position:absolute;width:50px;height:50px;border-radius:50%;left:35px;top:35px;background:rgba(220,205,170,.18);border:1px solid rgba(220,205,170,.25)}#stickMove{left:18px}#stickAim{right:18px}
+@media(max-width:700px),(pointer:coarse){#touch{display:block}.controls{display:none}.hud-left{width:220px}.title{display:none}.health{width:155px}.topbar{left:12px;right:12px}.room b{font-size:15px}.room small{font-size:7px}#minimap{right:8px;top:55px;width:100px;height:100px}.cards{gap:8px}.card{width:28vw;min-height:130px;padding:12px 6px}.card p{font-size:10px}.card h3{font-size:14px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui">
+<div class="topbar"><div class="hud-left"><div class="title">Zindan Ruhları</div><div class="row"><div class="bar health"><i id="hp"></i></div><div class="stat" id="hptext">100 / 100</div></div><div class="row" style="margin-top:7px"><div class="bar" style="width:120px;height:7px"><i id="xp" class="xp"></i></div><div class="stat">SV <span id="lvl">1</span></div></div></div><div class="room"><small>BÖLGE</small><b id="roomName">KÖKLER</b></div></div>
+<canvas id="minimap"></canvas><div class="controls"><b>WASD</b> HAREKET &nbsp; <b>MOUSE</b> NIŞAN &nbsp; <b>SPACE</b> SALDIRI</div>
+<div id="toast"></div>
+<div id="overlay" class="shown"><div class="panel"><h1 id="overTitle">Zindan Ruhu</h1><div class="sub" id="overSub">Karanlığa adım at</div><div id="choices" class="cards"></div></div></div>
+<div id="touch"><div id="stickMove" class="stick"><i></i></div><div id="stickAim" class="stick"><i></i></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
